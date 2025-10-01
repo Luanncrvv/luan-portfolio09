@@ -1,0 +1,70 @@
+/* Custom Hamburger Icon Styles - APENAS PARA MOBILE */
+
+/* Esconder o menu hambúrguer por padrão (desktop) */
+.menu-button, .w-nav-button {
+  display: none !important;
+}
+
+.menu-button .hamburger-fallback {
+  display: none !important; /* Escondido por padrão */
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 10;
+}
+
+/* Garantir que o ícone seja visível mesmo quando a animação Lottie está ativa */
+.menu-button .hamburger-fallback {
+  position: relative !important;
+  pointer-events: auto !important;
+}
+
+/* Estilo específico para os traços do hambúrguer */
+.hamburger-fallback rect {
+  fill: #ffffff !important;
+  stroke: none;
+}
+
+/* Estilo para a animação Lottie - garantir que seja branca */
+.lottie-white {
+  filter: brightness(0) invert(1) !important; /* Torna a animação branca */
+  opacity: 1 !important;
+  visibility: visible !important;
+  width: 48px !important;
+  height: 48px !important;
+  display: none !important; /* Escondido por padrão */
+}
+
+/* Garantir que a animação Lottie seja sempre visível e branca */
+.lottie-white svg,
+.lottie-white canvas {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* Responsividade para mobile - MOSTRAR apenas em telas pequenas */
+@media screen and (max-width: 991px) {
+  .menu-button, .w-nav-button {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .menu-button .hamburger-fallback {
+    display: block !important;
+    width: 24px !important;
+    height: 24px !important;
+  }
+  
+  .lottie-white {
+    display: block !important;
+    filter: brightness(0) invert(1) !important;
+  }
+}
+
+/* Esconder completamente em desktop */
+@media screen and (min-width: 992px) {
+  .menu-button, .w-nav-button,
+  .menu-button .hamburger-fallback,
+  .lottie-white {
+    display: none !important;
+  }
+}
